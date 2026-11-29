@@ -31,3 +31,10 @@ window.setCartCount = (n) => {
   badge.textContent = n;
   badge.hidden = n === 0;
 };
+
+document.querySelectorAll('.add').forEach((btn) => {
+    btn.addEventListener('click', () => {
+        const badge = document.getElementById('cart-count');
+        window.setCartCount(Number(badge.textContent) + 1);
+    });
+});

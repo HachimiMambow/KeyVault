@@ -155,6 +155,7 @@ button{
 .dropdown a:hover{
     background: var(--pill-bg);
     color: var(--text);
+    position: relative;
 }
 /* ações do key */
 .actions{
@@ -347,6 +348,139 @@ button{
     padding: 3px 8px; border-radius: 4px;
 }
 
+/* destaques do site key */
+.featured{
+    padding: 72px var(--pad-x) 88px;
+    background: #19191c;
+}
+.featured .eyebrow{
+    font-size: 15px;
+    font-weight: 600;
+}
+
+ /* Produtos */
+.products{
+    list-style: none;
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 1280px;
+    margin: 0 auto;
+}
+.product{
+    display: flex;
+    flex-direction: column;
+    background: #141417;
+    border: 1px var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: border-color .2s, transform .2s;
+}
+.product:hover{
+    border-color: rgba(0, 229, 255, .4);
+    transform: translateY(-3px);
+}
+
+ /* imagem */
+.product-media{
+    display: block;
+    aspect-ratio: 16 / 10;
+    background: #24242b;
+    overflow: hidden;
+}
+.product-media img{
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .4s ease;
+}
+.product:hover .product-media img{
+    transform: scale(1.05);
+}
+
+/* conteudo */
+.product-body{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px 16px 18px;
+    flex: 1;
+}
+.product-top{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+.brand{
+    color: var(--cyan);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+.chip{
+    background: #26262b;
+    color: var(--muted);
+    font-size: 10.5px;
+    padding: 4px 9px;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+.product-name{
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.25;
+}
+.rating{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+}
+.rating svg{
+    width: 13px;
+    height: 13px;
+    fill: #f5b82e;
+}
+.rating small{
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* preço e botão dos destaques */
+.product-bottom{
+    margin-top: auto;
+    padding-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.price{
+    font-size: 20px;
+    font-weight: 600;
+}
+.add{
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    color: var(--cyan);
+    border: 1px solid var(--cyan);
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background .15s, color .15s;
+}
+.add svg{
+    width: 16px;
+    height: 16px;
+}
+.add:hover{
+    background: var(--cyan);
+    color: #04141a;
+}
 
 
 /* ---------- celular/phone/mobile ---------- */
