@@ -680,6 +680,194 @@ button{
   border: 1px solid var(--cyan);
 }
 
+/* avaliações do site /CSS */
+.reviews{
+    padding: 72px var(--pad-x) 56px;
+}
+.reviews .eyebrow .acessories .eyebrow{
+    font-size: 16px;
+    font-weight: 600;   
+}
+.reviews-grid{
+    list-style: none;
+    display: grid;
+    gap: 18px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    max-width: 1040px;
+    margin: 0 auto;
+}
+.review{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #1a1a1d;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 18px 18px 20px;
+}
+.review-head{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.avatar{
+    flex: none;
+    width: 30px;
+    height: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #12383d;
+    color: var(--cyan);
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: 600;
+}
+.review-who{ 
+    flex: 1; 
+    min-width: 0; 
+    line-height: 1.35; 
+}
+.review-who strong{ 
+    display: block; 
+    font-size: 12.5px; 
+    font-weight: 600; 
+}
+.review-who span{ 
+    color: var(--muted); 
+    font-size: 10.5px; 
+}
+.review time{ 
+    align-self: flex-start; 
+    color: #6f6f78; 
+    font-size: 10.5px; 
+}
+.stars{
+    color: #f5b82e;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+.review h3{
+    font-size: 13px;
+    font-weight: 700;
+}
+.review p{
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* acessorios dos teclados */
+.acessories{
+    padding: 56px var(--pad-x) 72px;
+}
+.acc-grid{
+    list-style: none;
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    max-width: 1280px;
+    margin: 0 auto;
+}
+.acc{
+    display: flex;
+    height: 100%;
+    background: #1a1a1d;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: border-color .2s, transform .2s;
+}
+.acc:hover{ 
+    border-color: rgba(0, 229, 255, .4); 
+    transform: translateY(-2px); 
+}
+.acc img{
+    display: block;
+    flex: none;
+    width: 110px;
+    min-height: 96px;
+    object-fit: cover;
+    background: #24242b;
+}
+.acc-body{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    padding: 14px 16px;
+}
+.acc-body h3{
+    font-size: 14.5px;
+    font-weight: 700;
+}
+.acc-body p{
+    color: var(--muted);
+    font-size: 13.5px;
+    line-height: 1.4;
+}
+.acc-body .acc-price{ 
+    margin-top: 6px; 
+    color: var(--text); 
+    font-size: 11px; }
+.acc-price b{ 
+    color: var(--cyan); 
+    font-weight: 700; 
+}
+
+
+/* formulario para receber noticias  */
+.newsletter{ 
+    padding: 24px var(--pad-x) 96px; 
+}
+.newsletter-box{
+  max-width: 1280px; 
+  margin: 0 auto;
+  background: linear-gradient(135deg, #0f2a2e, #102226);
+  border: 1px solid rgba(0, 229, 255, .35); 
+  border-radius: 10px;
+  padding: 36px clamp(20px, 4vw, 32px);
+  display: flex; 
+  flex-wrap: wrap;
+  align-items: center; 
+  justify-content: space-between;
+  gap: 24px;
+}
+.newsletter-form{
+  display: flex; 
+  flex-wrap: wrap; 
+  gap: 12px;
+  flex: 1 1 380px; 
+  max-width: 520px;
+}
+.newsletter-form input{
+  flex: 1 1 220px; 
+  min-width: 0;
+  background: #1a1a1d; 
+  color: var(--text);
+  border: 1px solid var(--line); 
+  border-radius: 5px;
+  padding: 12px 14px;
+  font: inherit; 
+  font-size: 13px;
+}
+.newsletter-form input::placeholder{ 
+    color: #7a7a83; 
+}
+.newsletter-form .btn{ 
+    border: 0; 
+    cursor: pointer; 
+}
+.form-msg{ 
+    flex-basis: 100%; 
+    min-height: 1em; 
+    color: var(--cyan); 
+    font-size: 12.5px; 
+}
+
+
+
 
 
 /* ---------- celular/phone/mobile ---------- */
@@ -790,6 +978,18 @@ button{
     .persona { 
         min-height: 220px; 
     }
+      .reviews{ 
+        padding-block: 48px 40px; 
+    }
+    .accessories{ 
+        padding-block: 40px 56px; 
+    }
+    .newsletter{ 
+        padding-bottom: 64px; 
+    }
+    .acc img{ 
+        width: 92px; 
+    }
 }
 
 @media (prefers-reduced-motion: reduce){
@@ -825,5 +1025,11 @@ button{
     }
     .footer-col a{
         transition: none; 
+    }
+    .acc{ 
+        transition: none; 
+    }
+    .acc:hover{ 
+        transform: none; 
     }
 }
