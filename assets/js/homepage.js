@@ -2,6 +2,10 @@ const menu = document.getElementById('menu');
 const burger = document.getElementById('burger');
 const trigger = document.getElementById('btn-teclados');
 const dropdown = document.getElementById('dd-teclados');
+const form = document.getElementById('newsletter-form');
+const msg = document.getElementById('form-msg');
+
+// dropdown dos teclados
 
 function setDropdown(open){
     trigger.setAttribute('aria-expanded', open);
@@ -32,9 +36,18 @@ window.setCartCount = (n) => {
   badge.hidden = n === 0;
 };
 
+// aumento dos numeros dos carrinhos
 document.querySelectorAll('.add').forEach((btn) => {
     btn.addEventListener('click', () => {
         const badge = document.getElementById('cart-count');
         window.setCartCount(Number(badge.textContent) + 1);
     });
+});
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const email = form.elements.email.value.trim();
+
+//   envio do email
+  msg.textContent = `Obrigado! Enviaremos as novidades para ${email}.`;
+  form.reset();
 });
