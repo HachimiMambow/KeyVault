@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="KEYVAULT — sua lista de desejos acessível de teclados mecânicos, mouses e periféricos.">
+  <title>KEYVAULT | Minha lista de desejos</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#" aria-label="KEYVAULT, página inicial">KEY<span>VAULT</span></a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
+        <span class="sr-only">Abrir ou fechar menu</span>
+        <span aria-hidden="true">☰</span>
+      </button>
+
+      <nav id="menu-principal" class="main-nav" aria-label="Navegação principal">
+        <a href="#lista">Minha lista</a>
+        <a href="#categorias">Categorias</a>
+        <a href="#acessibilidade">Acessibilidade</a>
+        <a href="#sobre">Sobre</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="open-add-modal" class="btn-outline" type="button">
+          <span aria-hidden="true">+</span> Novo item
+        </button>
+        <button id="open-cart" class="cart-link" type="button" aria-label="Abrir carrinho, 0 itens" aria-haspopup="dialog" aria-controls="cart-drawer">
+          <span aria-hidden="true">🛒</span> Carrinho <span id="cart-count" class="badge" aria-hidden="true">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="promo" role="note">
+    SEU SETUP, SUAS ESCOLHAS — ORGANIZE SUA LISTA DE DESEJOS COM TOTAL ACESSIBILIDADE
+  </div>
+
+  <main id="conteudo" tabindex="-1">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-content">
+        <p class="eyebrow">SUA COLEÇÃO COMEÇA AQUI</p>
+        <h1 id="page-title">Minha lista de desejos</h1>
+        <p>Guarde seus periféricos favoritos, acompanhe o investimento total e planeje o próximo upgrade do seu setup.</p>
+      </div>
+
+      <div class="stats-bar" aria-label="Resumo da lista de desejos">
+        <div class="stat-card">
+          <span class="stat-label">Itens na lista</span>
+          <strong id="stat-items" class="stat-value">8</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Valor total da lista</span>
+          <strong id="stat-total" class="stat-value">R$ 2.039,20</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Total no carrinho</span>
+          <strong id="stat-cart" class="stat-value">R$ 0,00</strong>
+        </div>
+      </div>
+    </section>
+
+    <section id="lista" class="wishlist-section" aria-labelledby="list-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="list-title">Produtos salvos</h2>
+          <p id="result-count" aria-live="polite">8 produtos encontrados</p>
+        </div>
+
+        <div class="toolbar">
+          <div class="field-group">
+            <label for="search">Buscar produto</label>
+            <input id="search" type="search" placeholder="Ex.: Teclado, Mouse..." autocomplete="off">
+          </div>
+          <div class="field-group">
+            <label for="sort">Ordenar por</label>
+            <select id="sort">
+              <option value="featured">Destaques</option>
+              <option value="price-asc">Menor preço</option>
+              <option value="price-desc">Maior preço</option>
+              <option value="rating">Melhor avaliação</option>
+              <option value="name">Nome (A–Z)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="categorias" class="filters-row">
+        <div class="filters" role="group" aria-label="Filtrar produtos por categoria">
+          <button class="filter active" type="button" data-category="Todos" aria-pressed="true">Todos</button>
+          <button class="filter" type="button" data-category="Teclados" aria-pressed="false">Teclados</button>
+          <button class="filter" type="button" data-category="Mouses" aria-pressed="false">Mouses</button>
+          <button class="filter" type="button" data-category="Acessórios" aria-pressed="false">Acessórios</button>
+        </div>
+        <button id="restore-defaults" class="btn-text" type="button" hidden>Restaurar itens padrão</button>
+      </div>
+
+      <div id="product-grid" class="product-grid" aria-label="Lista de produtos"></div>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <p>Nenhum produto encontrado com os filtros atuais.</p>
+        <button id="clear-filters" class="btn-outline" type="button">Limpar busca e filtros</button>
+      </div>
+
+      <p id="announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+      <p id="alert-announcer" class="sr-only" role="alert" aria-live="assertive" aria-atomic="true"></p>
+    </section>
+  </main>
+
+  <!-- Rodapé superior: Barra de Acessibilidade logo acima do rodapé -->
+  <div id="acessibilidade" class="upper-footer" role="region" aria-labelledby="access-title">
+    <div class="upper-footer-inner">
+      <div class="access-copy">
+        <p class="eyebrow">EXPERIÊNCIA PARA TODAS AS PESSOAS</p>
+        <h2 id="access-title">Acessibilidade</h2>
+        <p>Personalize fonte, contraste, animações e espaçamento. Preferências salvas automaticamente.</p>
+      </div>
+      <div class="access-controls">
+        <button id="font-decrease" type="button" aria-label="Diminuir tamanho do texto">A−</button>
+        <button id="font-increase" type="button" aria-label="Aumentar tamanho do texto">A+</button>
+        <button id="contrast-toggle" type="button" aria-pressed="false">Alto contraste</button>
+        <button id="motion-toggle" type="button" aria-pressed="false">Reduzir animações</button>
+        <button id="spacing-toggle" type="button" aria-pressed="false">Aumentar espaçamento</button>
+        <button id="reset-access" type="button">Restaurar visualização</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de feedback visual + desfazer -->
+  <div id="toast" class="toast" role="region" aria-label="Notificação" hidden>
+    <span id="toast-msg"></span>
+    <button id="toast-undo" class="toast-btn" type="button" hidden>Desfazer</button>
+  </div>
+
+  <!-- Modal: Adicionar novo item à wishlist -->
+  <dialog id="add-modal" class="modal" aria-labelledby="add-modal-title">
+    <form id="add-form" method="dialog" class="modal-box">
+      <div class="modal-header">
+        <h2 id="add-modal-title">Adicionar item à lista de desejos</h2>
+        <button type="button" class="icon-close" data-close-modal="add-modal" aria-label="Fechar janela">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-field">
+          <label for="new-name">Nome do produto *</label>
+          <input id="new-name" name="name" type="text" required placeholder="Ex.: Teclado Custom 75%">
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="new-category">Categoria *</label>
+            <select id="new-category" name="category" required>
+              <option value="Teclados">Teclados</option>
+              <option value="Mouses">Mouses</option>
+              <option value="Acessórios">Acessórios</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="new-price">Preço (R$) *</label>
+            <input id="new-price" name="price" type="number" step="0.01" min="1" required placeholder="299.90">
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="new-note">Observação (switch, cor, loja...)</label>
+          <input id="new-note" name="note" type="text" placeholder="Ex.: Switch Brown, layout ABNT2">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-outline" data-close-modal="add-modal">Cancelar</button>
+        <button type="submit" class="btn-primary">Salvar na lista</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Drawer / Modal: Carrinho interativo -->
+  <dialog id="cart-drawer" class="modal drawer" aria-labelledby="cart-title">
+    <div class="modal-box drawer-box">
+      <div class="modal-header">
+        <h2 id="cart-title">Meu Carrinho</h2>
+        <button type="button" class="icon-close" data-close-modal="cart-drawer" aria-label="Fechar carrinho">✕</button>
+      </div>
+      <div id="cart-items" class="cart-items"></div>
+      <div class="cart-footer">
+        <div class="cart-summary">
+          <span>Subtotal estimado</span>
+          <strong id="cart-subtotal">R$ 0,00</strong>
+        </div>
+        <div class="cart-actions">
+          <button id="clear-cart" type="button" class="btn-outline">Limpar carrinho</button>
+          <button id="checkout-btn" type="button" class="btn-primary">Simular pedido</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <footer id="sobre">
+    <p class="brand">KEY<span>VAULT</span></p>
+    <p>Seu espaço acessível para organizar os próximos upgrades do setup.</p>
+    <small>Projeto demonstrativo em HTML, CSS e JavaScript puro com persistência local e recursos de acessibilidade para leitores de tela.</small>
+  </footer>
+</body>
+</html>
