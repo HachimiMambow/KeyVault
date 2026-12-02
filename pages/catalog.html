@@ -1,55 +1,516 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Catalogo</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teclados Mecânicos | KeyVault</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="catalog.css">
 </head>
 <body>
-     <nav>
-      <ul>
-        <li><a href="#">Teclados</a></li>
-        <li><a href="#">Switches</a></li>
-        <li><a href="#">Keycaps</a></li>
-        <li><a href="#">Mouses</a></li>
-        <li><a href="#">Acessórios</a></li>
-        <li><a href="#">Monte o Seu</a></li>
-      </ul>
-    </nav>
+  <div class="pagina">
 
-    <div>
-      <button type="button">Buscar</button>
-      <a href="#">Carrinho (2)</a>
-      <a href="#">Minha Conta</a>
+    <header class="cabecalho">
+      <a href="home.html" class="logo" aria-label="KeyVault - ir para a página inicial">
+        <span class="logo-icone" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="5.5" width="20" height="13" rx="2.5"/>
+            <path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7.5 14.5h9"/>
+          </svg>
+        </span>
+        <span class="logo-texto">KEY<span>VAULT</span></span>
+      </a>
+
+      <nav class="menu" aria-label="Menu principal">
+        <div class="menu-item menu-item--dropdown">
+          <button type="button" class="menu-link menu-link--seta" id="botao-teclados"
+                  aria-haspopup="true" aria-expanded="false" aria-controls="submenu-teclados">Teclados</button>
+          <ul class="submenu" id="submenu-teclados" hidden>
+            <li><a href="#">Mecânicos</a></li>
+            <li><a href="#">Membrana</a></li>
+            <li><a href="#">Sem Fio</a></li>
+            <li><a href="#">Ergonômicos</a></li>
+            <li><a href="#">Custom builds</a></li>
+          </ul>
+        </div>
+        <a class="menu-link" href="#">Switches</a>
+        <a class="menu-link" href="#">Keycaps</a>
+        <a class="menu-link" href="#">Mouses</a>
+        <a class="menu-link" href="#">Acessórios</a>
+        <a class="menu-link menu-link--destaque" href="#">Monte o Seu</a>
+      </nav>
+
+      <div class="acoes">
+        <button type="button" class="icone-btn" aria-label="Buscar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+          </svg>
+        </button>
+        <button type="button" class="icone-btn icone-btn--carrinho" aria-label="Carrinho, 2 itens">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/>
+            <path d="M2 3h3l2.6 12.2a1.6 1.6 0 0 0 1.6 1.3h8.5a1.6 1.6 0 0 0 1.6-1.2L21 8H6"/>
+          </svg>
+          <span class="carrinho-qtd">2</span>
+        </button>
+        <button type="button" class="icone-btn" aria-label="Minha conta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="faixa-promo">
+      FRETE GRÁTIS em compras acima de R$299 | Use o cupom <strong>MECH10</strong> e ganhe 10% OFF
     </div>
-  </header>
 
-  <aside>
-    <p>FRETE GRÁTIS em compras acima de R$299 | Use o cupom <strong>MECH10</strong> e ganhe 10% OFF</p>
-  </aside>
+    <main class="conteudo">
 
-  <main>
+      <nav class="migalhas" aria-label="Você está em">
+        <a href="home.html">Home</a>
+        <span class="migalhas-sep" aria-hidden="true">&gt;</span>
+        <a href="#">Catálogo</a>
+        <span class="migalhas-sep" aria-hidden="true">&gt;</span>
+        <span class="migalhas-atual" aria-current="page">Teclados</span>
+      </nav>
 
-    <nav aria-label="Você está aqui">
-      <a href="#">Home</a> &gt;
-      <a href="#">Catálogo</a> &gt;
-      <span>Teclados</span>
-    </nav>
+      <div class="topo-catalogo" id="topo-catalogo">
+        <h1>Teclados Mecânicos</h1>
+        <p class="total-produtos"><span id="total-produtos">127</span> produtos encontrados</p>
+      </div>
 
-    <h1>Teclados Mecânicos</h1>
-    <p>127 produtos encontrados</p>
+      <!-- Botões de categoria (ainda sem função) -->
+      <div class="categorias" data-inativo role="group" aria-label="Categorias">
+        <button type="button" class="pilula">Todos</button>
+        <button type="button" class="pilula pilula--ativa">Teclados</button>
+        <button type="button" class="pilula">Mouses</button>
+        <button type="button" class="pilula">Mousepads</button>
+        <button type="button" class="pilula">Keycaps</button>
+        <button type="button" class="pilula">Switches</button>
+        <button type="button" class="pilula">Cabos</button>
+        <button type="button" class="pilula">Acessórios</button>
+      </div>
 
-    <nav aria-label="Categorias">
-      <button type="button">Todos</button>
-      <button type="button">Teclados</button>
-      <button type="button">Mouses</button>
-      <button type="button">Mousepads</button>
-      <button type="button">Keycaps</button>
-      <button type="button">Switches</button>
-      <button type="button">Cabos</button>
-      <button type="button">Acessórios</button>
-    </nav>, initial-scale=1.0">
-    <title>Document</title>
-</head>
+      <!-- Subfiltros (marcam e desmarcam, mas não alteram os produtos) -->
+      <div class="subfiltros">
+        <div class="subfiltros-tipo" role="group" aria-label="Tipo de teclado">
+          <button type="button" class="chip chip--ativo" aria-pressed="true">Todos Mecânicos</button>
+          <button type="button" class="chip" aria-pressed="false">Membrana</button>
+          <button type="button" class="chip" aria-pressed="false">Sem Fio</button>
+          <button type="button" class="chip" aria-pressed="false">Ergonômicos</button>
+        </div>
+        <div class="subfiltros-formato" role="group" aria-label="Formato">
+          <button type="button" class="chip chip--formato" aria-pressed="false">Full Size</button>
+          <button type="button" class="chip chip--formato" aria-pressed="false">TKL</button>
+          <button type="button" class="chip chip--formato chip--ativo" aria-pressed="true">75%</button>
+          <button type="button" class="chip chip--formato" aria-pressed="false">65%</button>
+          <button type="button" class="chip chip--formato" aria-pressed="false">60%</button>
+        </div>
+      </div>
+
+      <div class="layout">
+
+        <aside class="filtros" aria-label="Filtros de produtos">
+
+          <div class="filtro-grupo">
+            <label class="filtro-titulo filtro-titulo--simples" for="ordenar">Ordenar por</label>
+            <div class="seletor">
+              <select id="ordenar">
+                <option value="relevancia">Relevância</option>
+                <option value="preco-asc">Preço: menor para maior</option>
+                <option value="preco-desc">Preço: maior para menor</option>
+                <option value="nome-asc">Ordem alfabética: A a Z</option>
+                <option value="nome-desc">Ordem alfabética: Z a A</option>
+              </select>
+            </div>
+          </div>
+
+          <section class="filtro-grupo">
+            <h2 class="filtro-titulo"><button type="button" class="filtro-toggle" aria-expanded="true" aria-controls="filtro-marca">Marca</button></h2>
+            <div class="filtro-corpo" id="filtro-marca">
+            <label class="opcao"><input type="checkbox" checked><span class="caixa"></span><span class="opcao-texto">Keychron</span></label>
+            <label class="opcao"><input type="checkbox" checked><span class="caixa"></span><span class="opcao-texto">Akko</span></label>
+            <label class="opcao"><input type="checkbox"><span class="caixa"></span><span class="opcao-texto">Glorious / GMMK</span></label>
+            <label class="opcao"><input type="checkbox"><span class="caixa"></span><span class="opcao-texto">Ducky</span></label>
+            <label class="opcao"><input type="checkbox"><span class="caixa"></span><span class="opcao-texto">Leopold</span></label>
+            <label class="opcao"><input type="checkbox"><span class="caixa"></span><span class="opcao-texto">Logitech</span></label>
+            </div>
+          </section>
+
+          <section class="filtro-grupo">
+            <h2 class="filtro-titulo"><button type="button" class="filtro-toggle" aria-expanded="true" aria-controls="filtro-faixa-de-preco">Faixa de preço</button></h2>
+            <div class="filtro-corpo" id="filtro-faixa-de-preco">
+            <div class="faixa-preco">
+                <span class="faixa-ativa"></span>
+                <input type="range" class="faixa-input" id="preco-min" min="0" max="2400" step="50" value="0" aria-label="Preço mínimo">
+                <input type="range" class="faixa-input" id="preco-max" min="0" max="2400" step="50" value="2000" aria-label="Preço máximo">
+              </div>
+              <div class="preco-campos">
+                <input type="text" id="preco-min-texto" value="R$ 0" inputmode="numeric" autocomplete="off" aria-label="Preço mínimo em reais">
+                <span>até</span>
+                <input type="text" id="preco-max-texto" value="R$ 2.000" inputmode="numeric" autocomplete="off" aria-label="Preço máximo em reais">
+              </div>
+            </div>
+          </section>
+
+          <section class="filtro-grupo">
+            <h2 class="filtro-titulo"><button type="button" class="filtro-toggle" aria-expanded="true" aria-controls="filtro-tipo-de-switch">Tipo de switch</button></h2>
+            <div class="filtro-corpo" id="filtro-tipo-de-switch">
+            <label class="opcao"><input type="checkbox" checked><span class="caixa"></span><span class="opcao-texto">Linear (Suave/Silencioso)</span></label>
+            <label class="opcao"><input type="checkbox" checked><span class="caixa"></span><span class="opcao-texto">Tátil (Resposta Física/Thock)</span></label>
+            <label class="opcao"><input type="checkbox"><span class="caixa"></span><span class="opcao-texto">Clicky (Estalo Auditivo)</span></label>
+            </div>
+          </section>
+
+          <section class="filtro-grupo">
+            <h2 class="filtro-titulo"><button type="button" class="filtro-toggle" aria-expanded="true" aria-controls="filtro-conectividade">Conectividade</button></h2>
+            <div class="filtro-corpo" id="filtro-conectividade">
+            <label class="opcao"><input type="checkbox" checked><span class="caixa"></span><span class="opcao-texto">Cabo USB-C Destacável</span></label>
+            <label class="opcao"><input type="checkbox" checked><span class="caixa"></span><span class="opcao-texto">Bluetooth Wireless</span></label>
+            <label class="opcao"><input type="checkbox" checked><span class="caixa"></span><span class="opcao-texto">Sem Fio 2.4GHz Dongle</span></label>
+            </div>
+          </section>
+
+          <section class="filtro-grupo">
+            <h2 class="filtro-titulo"><button type="button" class="filtro-toggle" aria-expanded="true" aria-controls="filtro-formato-layout">Formato / Layout</button></h2>
+            <div class="filtro-corpo" id="filtro-formato-layout">
+            <label class="opcao"><input type="checkbox"><span class="caixa"></span><span class="opcao-texto">100% (Completo)</span></label>
+            <label class="opcao"><input type="checkbox" checked><span class="caixa"></span><span class="opcao-texto">80% TKL</span></label>
+            <label class="opcao"><input type="checkbox" checked><span class="caixa"></span><span class="opcao-texto">75% Compacto</span></label>
+            <label class="opcao"><input type="checkbox"><span class="caixa"></span><span class="opcao-texto">65% Ultra-compacto</span></label>
+            <label class="opcao"><input type="checkbox"><span class="caixa"></span><span class="opcao-texto">60% Minimalista</span></label>
+            </div>
+          </section>
+
+          <section class="filtro-grupo">
+            <h2 class="filtro-titulo"><button type="button" class="filtro-toggle" aria-expanded="true" aria-controls="filtro-iluminacao">Iluminação</button></h2>
+            <div class="filtro-corpo" id="filtro-iluminacao">
+            <label class="opcao opcao--interruptor">
+              <span class="opcao-texto">Retroiluminação RGB</span>
+              <input type="checkbox" role="switch" checked><span class="interruptor"></span>
+            </label>
+            <label class="opcao opcao--interruptor">
+              <span class="opcao-texto">LED Branco / Estático</span>
+              <input type="checkbox" role="switch"><span class="interruptor"></span>
+            </label>
+            </div>
+          </section>
+
+          <section class="filtro-grupo">
+            <h2 class="filtro-titulo"><button type="button" class="filtro-toggle" aria-expanded="true" aria-controls="filtro-material-da-carcaca">Material da carcaça</button></h2>
+            <div class="filtro-corpo" id="filtro-material-da-carcaca">
+            <label class="opcao"><input type="checkbox" checked><span class="caixa"></span><span class="opcao-texto">Alumínio CNC Anodizado</span></label>
+            <label class="opcao"><input type="checkbox"><span class="caixa"></span><span class="opcao-texto">Plástico ABS Reforçado</span></label>
+            <label class="opcao"><input type="checkbox"><span class="caixa"></span><span class="opcao-texto">PBT Premium</span></label>
+            </div>
+          </section>
+
+          <section class="filtro-grupo">
+            <h2 class="filtro-titulo"><button type="button" class="filtro-toggle" aria-expanded="true" aria-controls="filtro-status">Status</button></h2>
+            <div class="filtro-corpo" id="filtro-status">
+            <label class="opcao opcao--interruptor">
+              <span class="opcao-texto">Apenas em Estoque</span>
+              <input type="checkbox" role="switch" checked><span class="interruptor"></span>
+            </label>
+            </div>
+          </section>
+
+        </aside>
+
+        <section class="catalogo" aria-label="Lista de produtos">
+
+          <div class="grade-produtos">
+
+            <!-- Produto 1 -->
+            <article class="card" data-relevancia="1" data-preco="1149.9" data-nome="Keychron Q1 Pro Wireless Custom">
+              <div class="card-imagem">
+                <img src="teclado1.png" alt="Keychron Q1 Pro Wireless Custom">
+                <button type="button" class="favorito" data-produto="teclado1" aria-pressed="false" aria-label="Favoritar Keychron Q1 Pro Wireless Custom"></button>
+              </div>
+              <div class="card-corpo">
+                <div class="card-linha">
+                  <span class="card-marca">Keychron</span>
+                  <span class="card-switch">Tactile Banana</span>
+                </div>
+                <h3 class="card-nome" title="Keychron Q1 Pro Wireless Custom">Keychron Q1 Pro Wireless Custom</h3>
+                <div class="card-avaliacao">
+                  <span class="estrelas" role="img" aria-label="Nota 4.9 de 5"></span>
+                  <strong>4.9</strong>
+                  <span class="card-qtd">(42)</span>
+                </div>
+                <div class="card-rodape">
+                  <span class="card-preco">R$ 1149.9</span>
+                  <a class="btn-detalhes" href="#" aria-label="Ver detalhes de Keychron Q1 Pro Wireless Custom">Ver Detalhes</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Produto 2 -->
+            <article class="card" data-relevancia="2" data-preco="1349.9" data-nome="Glorious GMMK Pro 75% Barebone">
+              <div class="card-imagem">
+                <img src="teclado2.png" alt="Glorious GMMK Pro 75% Barebone">
+                <button type="button" class="favorito" data-produto="teclado2" aria-pressed="false" aria-label="Favoritar Glorious GMMK Pro 75% Barebone"></button>
+              </div>
+              <div class="card-corpo">
+                <div class="card-linha">
+                  <span class="card-marca">GMMK</span>
+                  <span class="card-switch">Linear Fox</span>
+                </div>
+                <h3 class="card-nome" title="Glorious GMMK Pro 75% Barebone">Glorious GMMK Pro 75% Barebone</h3>
+                <div class="card-avaliacao">
+                  <span class="estrelas" role="img" aria-label="Nota 4.8 de 5"></span>
+                  <strong>4.8</strong>
+                  <span class="card-qtd">(29)</span>
+                </div>
+                <div class="card-rodape">
+                  <span class="card-preco">R$ 1349.9</span>
+                  <a class="btn-detalhes" href="#" aria-label="Ver detalhes de Glorious GMMK Pro 75% Barebone">Ver Detalhes</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Produto 3 -->
+            <article class="card" data-relevancia="3" data-preco="649.9" data-nome="Akko 5075B Plus Blue Sky Edition">
+              <div class="card-imagem">
+                <img src="teclado3.png" alt="Akko 5075B Plus Blue Sky Edition">
+                <button type="button" class="favorito" data-produto="teclado3" aria-pressed="false" aria-label="Favoritar Akko 5075B Plus Blue Sky Edition"></button>
+              </div>
+              <div class="card-corpo">
+                <div class="card-linha">
+                  <span class="card-marca">Akko</span>
+                  <span class="card-switch">Cream Yellow</span>
+                </div>
+                <h3 class="card-nome" title="Akko 5075B Plus Blue Sky Edition">Akko 5075B Plus Blue Sky Edition</h3>
+                <div class="card-avaliacao">
+                  <span class="estrelas" role="img" aria-label="Nota 4.7 de 5"></span>
+                  <strong>4.7</strong>
+                  <span class="card-qtd">(51)</span>
+                </div>
+                <div class="card-rodape">
+                  <span class="card-preco">R$ 649.9</span>
+                  <a class="btn-detalhes" href="#" aria-label="Ver detalhes de Akko 5075B Plus Blue Sky Edition">Ver Detalhes</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Produto 4 -->
+            <article class="card" data-relevancia="4" data-preco="949.9" data-nome="Ducky One 3 SF Aura">
+              <div class="card-imagem">
+                <img src="teclado4.png" alt="Ducky One 3 SF Aura">
+                <button type="button" class="favorito" data-produto="teclado4" aria-pressed="false" aria-label="Favoritar Ducky One 3 SF Aura"></button>
+              </div>
+              <div class="card-corpo">
+                <div class="card-linha">
+                  <span class="card-marca">Ducky</span>
+                  <span class="card-switch">Cherry MX Red</span>
+                </div>
+                <h3 class="card-nome" title="Ducky One 3 SF Aura">Ducky One 3 SF Aura</h3>
+                <div class="card-avaliacao">
+                  <span class="estrelas" role="img" aria-label="Nota 4.8 de 5"></span>
+                  <strong>4.8</strong>
+                  <span class="card-qtd">(14)</span>
+                </div>
+                <div class="card-rodape">
+                  <span class="card-preco">R$ 949.9</span>
+                  <a class="btn-detalhes" href="#" aria-label="Ver detalhes de Ducky One 3 SF Aura">Ver Detalhes</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Produto 5 -->
+            <article class="card" data-relevancia="5" data-preco="1799.9" data-nome="Razer Huntsman V3 Pro TKL">
+              <div class="card-imagem">
+                <img src="teclado5.png" alt="Razer Huntsman V3 Pro TKL">
+                <button type="button" class="favorito" data-produto="teclado5" aria-pressed="false" aria-label="Favoritar Razer Huntsman V3 Pro TKL"></button>
+              </div>
+              <div class="card-corpo">
+                <div class="card-linha">
+                  <span class="card-marca">Razer</span>
+                  <span class="card-switch">Analog Optical</span>
+                </div>
+                <h3 class="card-nome" title="Razer Huntsman V3 Pro TKL">Razer Huntsman V3 Pro TKL</h3>
+                <div class="card-avaliacao">
+                  <span class="estrelas" role="img" aria-label="Nota 4.6 de 5"></span>
+                  <strong>4.6</strong>
+                  <span class="card-qtd">(73)</span>
+                </div>
+                <div class="card-rodape">
+                  <span class="card-preco">R$ 1799.9</span>
+                  <a class="btn-detalhes" href="#" aria-label="Ver detalhes de Razer Huntsman V3 Pro TKL">Ver Detalhes</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Produto 6 -->
+            <article class="card" data-relevancia="6" data-preco="899.9" data-nome="Leopold FC660M PD">
+              <div class="card-imagem">
+                <img src="teclado6.png" alt="Leopold FC660M PD">
+                <button type="button" class="favorito" data-produto="teclado6" aria-pressed="false" aria-label="Favoritar Leopold FC660M PD"></button>
+              </div>
+              <div class="card-corpo">
+                <div class="card-linha">
+                  <span class="card-marca">Leopold</span>
+                  <span class="card-switch">Cherry Silent Red</span>
+                </div>
+                <h3 class="card-nome" title="Leopold FC660M PD">Leopold FC660M PD</h3>
+                <div class="card-avaliacao">
+                  <span class="estrelas" role="img" aria-label="Nota 4.9 de 5"></span>
+                  <strong>4.9</strong>
+                  <span class="card-qtd">(19)</span>
+                </div>
+                <div class="card-rodape">
+                  <span class="card-preco">R$ 899.9</span>
+                  <a class="btn-detalhes" href="#" aria-label="Ver detalhes de Leopold FC660M PD">Ver Detalhes</a>
+                </div>
+              </div>
+            </article>
+
+
+            <article class="card" data-relevancia="7" data-preco="799.9" data-nome="Logitech MX Mechanical Mini">
+              <div class="card-imagem">
+                <img src="teclado7.png" alt="Logitech MX Mechanical Mini">
+                <button type="button" class="favorito" data-produto="teclado7" aria-pressed="false" aria-label="Favoritar Logitech MX Mechanical Mini"></button>
+              </div>
+              <div class="card-corpo">
+                <div class="card-linha">
+                  <span class="card-marca">Logitech</span>
+                  <span class="card-switch">Tactile Quiet</span>
+                </div>
+                <h3 class="card-nome" title="Logitech MX Mechanical Mini">Logitech MX Mechanical Mini</h3>
+                <div class="card-avaliacao">
+                  <span class="estrelas" role="img" aria-label="Nota 4.5 de 5"></span>
+                  <strong>4.5</strong>
+                  <span class="card-qtd">(112)</span>
+                </div>
+                <div class="card-rodape">
+                  <span class="card-preco">R$ 799.9</span>
+                  <a class="btn-detalhes" href="#" aria-label="Ver detalhes de Logitech MX Mechanical Mini">Ver Detalhes</a>
+                </div>
+              </div>
+            </article>
+
+
+            <article class="card" data-relevancia="8" data-preco="849.9" data-nome="NuPhy Air75 V2 Wireless Low-Profile">
+              <div class="card-imagem">
+                <img src="teclado8.png" alt="NuPhy Air75 V2 Wireless Low-Profile">
+                <button type="button" class="favorito" data-produto="teclado8" aria-pressed="false" aria-label="Favoritar NuPhy Air75 V2 Wireless Low-Profile"></button>
+              </div>
+              <div class="card-corpo">
+                <div class="card-linha">
+                  <span class="card-marca">NuPhy</span>
+                  <span class="card-switch">Aloe Linear</span>
+                </div>
+                <h3 class="card-nome" title="NuPhy Air75 V2 Wireless Low-Profile">NuPhy Air75 V2 Wireless Low-Profile</h3>
+                <div class="card-avaliacao">
+                  <span class="estrelas" role="img" aria-label="Nota 4.7 de 5"></span>
+                  <strong>4.7</strong>
+                  <span class="card-qtd">(38)</span>
+                </div>
+                <div class="card-rodape">
+                  <span class="card-preco">R$ 849.9</span>
+                  <a class="btn-detalhes" href="#" aria-label="Ver detalhes de NuPhy Air75 V2 Wireless Low-Profile">Ver Detalhes</a>
+                </div>
+              </div>
+            </article>
+
+          </div>
+
+
+          <div class="rodape-catalogo">
+            <p class="contador" aria-live="polite">
+              Mostrando <span id="pag-inicio">1</span>-<span id="pag-fim">8</span> de <span id="pag-total">127</span> produtos
+            </p>
+            <nav class="paginacao" id="paginacao" aria-label="Paginação">
+              <button type="button" class="pag-btn pag-seta" data-acao="anterior" aria-label="Página anterior" disabled>&lsaquo;</button>
+              <button type="button" class="pag-btn pag-btn--ativo" data-pagina="1" aria-current="page">1</button>
+              <button type="button" class="pag-btn" data-pagina="2">2</button>
+              <button type="button" class="pag-btn" data-pagina="3">3</button>
+              <span class="pag-reticencias" aria-hidden="true">...</span>
+              <button type="button" class="pag-btn" data-pagina="12">12</button>
+              <button type="button" class="pag-btn pag-seta" data-acao="proxima" aria-label="Próxima página">&rarr;</button>
+            </nav>
+          </div>
+
+        </section>
+      </div>
+    </main>
+
+
+    <footer class="rodape">
+      <div class="rodape-topo">
+        <div class="rodape-marca">
+          <a href="home.html" class="logo logo--pequeno" aria-label="KeyVault - ir para a página inicial">
+            <span class="logo-icone" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5.5" width="20" height="13" rx="2.5"/>
+                <path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7.5 14.5h9"/>
+              </svg>
+            </span>
+            <span class="logo-texto">KEY<span>VAULT</span></span>
+          </a>
+          <p>A melhor curadoria de hardware de digitação premium e periféricos mecânicos do Brasil.</p>
+        </div>
+
+        <nav class="rodape-coluna" aria-label="Categorias">
+          <h3>Categorias</h3>
+          <ul>
+            <li><a href="#">Mecânicos</a></li>
+            <li><a href="#">Sem Fio</a></li>
+            <li><a href="#">Membrana</a></li>
+            <li><a href="#">Custom builds</a></li>
+          </ul>
+        </nav>
+
+        <nav class="rodape-coluna" aria-label="Suporte">
+          <h3>Suporte</h3>
+          <ul>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Contato</a></li>
+            <li><a href="#">Rastreio</a></li>
+            <li><a href="#">Trocas e Devoluções</a></li>
+          </ul>
+        </nav>
+
+        <nav class="rodape-coluna" aria-label="Institucional">
+          <h3>Institucional</h3>
+          <ul>
+            <li><a href="#">Sobre Nós</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Programa de Afiliados</a></li>
+            <li><a href="#">Trabalhe Conosco</a></li>
+          </ul>
+        </nav>
+
+        <nav class="rodape-coluna" aria-label="Redes sociais">
+          <h3>Redes Sociais</h3>
+          <ul>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">YouTube</a></li>
+            <li><a href="#">Discord</a></li>
+            <li><a href="#">Twitter/X</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="rodape-base">
+        <p>© 2026 KEYVAULT. Todos os direitos reservados. CNPJ 12.345.678/0001-90</p>
+        <ul class="pagamentos" aria-label="Formas de pagamento">
+          <li>PIX</li>
+          <li>MASTERCARD</li>
+          <li>VISA</li>
+          <li>AMEX</li>
+          <li class="selo-seguro">SITE SEGURO</li>
+        </ul>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="catalog.js"></script>
 </body>
 </html>
