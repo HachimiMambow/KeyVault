@@ -97,8 +97,7 @@
     </aside>
 
     <section class="account__content">
-
-      <!-- ================= RESUMO ================= -->
+      <!-- ================= RESUMO  ================= -->
       <div class="panel" data-panel="resumo">
         <header class="panel__header">
           <span class="eyebrow">Minha conta</span>
@@ -109,31 +108,93 @@
         <div class="stats">
           <a href="#pedidos" class="card stat" data-view="pedidos">
             <span class="stat__label">Pedidos realizados</span>
-            <strong data-stat="pedidos">0</strong>
+            <strong data-stat="pedidos">12</strong>
             <small>4 nos últimos 90 dias</small>
           </a>
           <a href="#favoritos" class="card stat" data-view="favoritos">
             <span class="stat__label">Favoritos salvos</span>
-            <strong data-stat="favoritos">0</strong>
+            <strong data-stat="favoritos">8</strong>
             <small>Teclados, switches e keycaps</small>
           </a>
           <a href="#custom" class="card stat" data-view="custom">
             <span class="stat__label">Teclados custom</span>
-            <strong data-stat="custom">0</strong>
+            <strong data-stat="custom">3</strong>
             <small>Projetos salvos no configurador</small>
           </a>
           <a href="#avaliacoes" class="card stat" data-view="avaliacoes">
             <span class="stat__label">Avaliações feitas</span>
-            <strong data-stat="avaliacoes">0</strong>
+            <strong data-stat="avaliacoes">5</strong>
             <small>Ajudando a comunidade</small>
           </a>
         </div>
 
         <h3 class="subtitle">Último pedido</h3>
+        <article class="card order">
+          <div class="order__head">
+            <div>
+              <h4>Pedido KV-2026-1847</h4>
+              <p class="muted small">Realizado em 28 de Out, 2026</p>
+            </div>
+            <span class="status status--sent">Enviado</span>
+          </div>
+          <div class="order__item">
+            <span class="thumb" style="--bg:#1c1d20"></span>
+            <div>
+              <strong>Keychron Q1 Pro Wireless</strong>
+              <p class="muted small">Gateron Banana Tactile | Custom Keycaps</p>
+            </div>
+            <a href="#pedidos" data-view="pedidos" data-open-order="order-1847" class="btn btn--outline btn--sm">Rastrear pedido</a>
+          </div>
+        </article>
 
         <h3 class="subtitle">Pedidos em processamento</h3>
+        <article class="card order">
+          <div class="order__head">
+            <div>
+              <h4>Pedido KV-2026-1920</h4>
+              <p class="muted small">Realizado hoje</p>
+            </div>
+            <span class="status status--prep">Em preparação</span>
+          </div>
+          <div class="order__item">
+            <span class="thumb" style="--bg:#15161c"></span>
+            <div>
+              <strong>Kit Switches Gateron Baby Raccoon</strong>
+              <p class="muted small">Gateron Banana Tactile | Custom Keycaps</p>
+            </div>
+          </div>
+        </article>
 
         <h3 class="subtitle">Visualizados recentemente</h3>
+        <div class="product-grid">
+          <article class="product-card">
+            <div class="product-card__img" style="--bg:#1c1d20" role="img" aria-label="Glorious GMMK Pro 75%"></div>
+            <div class="product-card__body">
+              <div class="product-card__meta"><span class="brand">GMMK</span></div>
+              <h3 class="product-card__title">Glorious GMMK Pro 75%</h3>
+              <div class="product-card__footer">
+                <span class="price">R$ 1.349,90</span>
+                <button class="add-btn" aria-label="Adicionar ao carrinho">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-card__img" style="--bg:#2b2e33" role="img" aria-label="Akko 5075B Plus Blue-Red"></div>
+            <div class="product-card__body">
+              <div class="product-card__meta"><span class="brand">Akko</span></div>
+              <h3 class="product-card__title">Akko 5075B Plus Blue-Red</h3>
+              <div class="product-card__footer">
+                <span class="price">R$ 649,90</span>
+                <button class="add-btn" aria-label="Adicionar ao carrinho">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
 
         <h3 class="subtitle">Atalhos rápidos</h3>
         <div class="shortcuts">
@@ -142,7 +203,7 @@
         </div>
       </div>
 
-      <!-- ================= PEDIDOS  ================= -->
+      <!-- ================= PEDIDOS ================= -->
       <div class="panel" data-panel="pedidos" hidden>
         <header class="panel__header">
           <span class="eyebrow">Acompanhamento</span>
@@ -160,40 +221,295 @@
         </div>
 
         <div id="orders-list">
-          <article class="card order" data-status="enviado">
+          <article class="card order" id="order-1847" data-status="enviado">
             <div class="order__head">
+              <div>
+                <h4>Pedido KV-2026-1847</h4>
+                <p class="muted small">Realizado em 28 de Out, 2026 · Total R$ 1.149,90</p>
+              </div>
+              <span class="status status--sent">Enviado</span>
+            </div>
+            <div class="order__item">
+              <span class="thumb" style="--bg:#1c1d20"></span>
+              <div>
+                <strong>Keychron Q1 Pro Wireless</strong>
+                <p class="muted small">Gateron Banana Tactile · Qtd: 1 · R$ 1.149,90</p>
+              </div>
+              <button class="btn btn--outline btn--sm toggle-details" aria-expanded="false">Ver detalhes</button>
+            </div>
+            <div class="order__details" hidden>
+              <ol class="timeline">
+                <li class="done">Pagamento aprovado · 28/10</li>
+                <li class="done">Em preparação · 29/10</li>
+                <li class="done">Enviado · 31/10</li>
+                <li>Entregue</li>
+              </ol>
+              <p class="tracking">Código de rastreio: <strong>BR123456789BR</strong> <button class="btn btn--outline btn--sm" data-action="track" data-code="BR123456789BR">Rastrear pedido</button></p>
             </div>
           </article>
 
           <article class="card order" data-status="preparacao">
-          </article>
-
-          <article class="card order" data-status="pendente">
             <div class="order__head">
+              <div>
+                <h4>Pedido KV-2026-1920</h4>
+                <p class="muted small">Realizado hoje · Total R$ 189,90</p>
+              </div>
+              <span class="status status--prep">Em preparação</span>
+            </div>
+            <div class="order__item">
+              <span class="thumb" style="--bg:#15161c"></span>
+              <div>
+                <strong>Kit Switches Gateron Baby Raccoon</strong>
+                <p class="muted small">Gateron Banana Tactile · Qtd: 1 · R$ 189,90</p>
+              </div>
+              <button class="btn btn--outline btn--sm toggle-details" aria-expanded="false">Ver detalhes</button>
+            </div>
+            <div class="order__details" hidden>
+              <ol class="timeline">
+                <li class="done">Pagamento aprovado · Hoje</li>
+                <li class="current">Em preparação</li>
+                <li>Enviado</li>
+                <li>Entregue</li>
+              </ol>
+              <p class="muted small">Rastreamento disponível após o envio.</p>
             </div>
           </article>
 
           <article class="card order" data-status="entregue">
             <div class="order__head">
+              <div>
+                <h4>Pedido KV-2026-1602</h4>
+                <p class="muted small">Realizado em 12 de Set, 2026 · Total R$ 649,90</p>
+              </div>
+              <span class="status status--done">Entregue</span>
             </div>
-          </article>
-
-          <article class="card order" data-status="aprovado">
-            <div class="order__head">
+            <div class="order__item">
+              <span class="thumb" style="--bg:#202228"></span>
+              <div>
+                <strong>Akko 5075B Plus Blue-Red</strong>
+                <p class="muted small">Akko V3 Cream Yellow · Qtd: 1 · R$ 649,90</p>
+              </div>
+              <button class="btn btn--outline btn--sm toggle-details" aria-expanded="false">Ver detalhes</button>
             </div>
-            
             <div class="order__details" hidden>
               <ol class="timeline">
-                <li class="done">Pagamento aprovado · Hoje</li>
-                <li>Em preparação</li>
-                <li>Enviado</li>
-                <li>Entregue</li>
+                <li class="done">Pagamento aprovado · 12/09</li>
+                <li class="done">Em preparação · 13/09</li>
+                <li class="done">Enviado · 14/09</li>
+                <li class="done">Entregue · 18/09</li>
               </ol>
             </div>
           </article>
         </div>
         <p class="empty-filter" id="empty-orders" hidden>Nenhum pedido neste status.</p>
       </div>
+
+      <!-- ================= FAVORITOS ================= -->
+      <div class="panel" data-panel="favoritos" hidden>
+        <header class="panel__header">
+          <span class="eyebrow">Lista de desejos</span>
+          <h1>Meus Favoritos</h1>
+          <p>Produtos salvos para compra futura. Você será avisado sobre mudanças de preço ou disponibilidade.</p>
+        </header>
+
+        <div class="toolbar">
+          <label>Ordenar por
+            <select id="fav-sort">
+              <option value="data">Data de adição</option>
+              <option value="preco">Preço</option>
+              <option value="nome">Nome</option>
+            </select>
+          </label>
+          <label>Categoria
+            <select id="fav-filter">
+              <option value="todas">Todas</option>
+              <option value="teclados">Teclados</option>
+              <option value="switches">Switches</option>
+              <option value="keycaps">Keycaps</option>
+              <option value="mouses">Mouses</option>
+              <option value="acessorios">Acessórios</option>
+            </select>
+          </label>
+        </div>
+
+          <article class="product-card product-mini" data-name="Akko 5075B Plus Blue-Red" data-price="649.90" data-date="2026-10-28" data-category="teclados">
+            <button class="remove" aria-label="Remover Akko 5075B Plus Blue-Red dos favoritos">✕</button>
+            <div class="product-card__img" style="--bg:#202228" role="img" aria-label="Akko 5075B Plus Blue-Red"></div>
+            <div class="product-card__body">
+              <div class="product-card__meta"><span class="brand">Akko</span><span class="switch-tag">V3 Cream Yellow</span></div>
+              <h3 class="product-card__title">Akko 5075B Plus Blue-Red</h3>
+              <span class="alert alert--stock">Últimas 3 unidades</span>
+              <div class="product-card__footer">
+                <span class="price">R$ 649,90</span>
+                <button class="add-btn" aria-label="Adicionar ao carrinho">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+        <p class="empty-filter" id="fav-nomatch" hidden>Nenhum favorito nesta categoria.</p>
+      </div>
+
+
+      <!-- ================= AVALIAÇÕES ================= -->
+      <div class="panel" data-panel="avaliacoes" hidden>
+        <header class="panel__header">
+          <span class="eyebrow">Feedback</span>
+          <h1>Avaliações</h1>
+          <p>Veja as avaliações que você fez e os produtos que ainda aguardam sua opinião.</p>
+        </header>
+
+        <h3 class="subtitle">Produtos pendentes de avaliação</h3>
+        <div id="pending-list">
+        <article class="card pending">
+          <span class="thumb" style="--bg:#202228"></span>
+          <div>
+            <strong>Keychron K2 V2 Hot-swap</strong>
+            <p class="muted small">Comprado em 14 de Nov, 2026</p>
+          </div>
+          <button class="btn btn--primary btn--sm" data-action="review" data-product="Keychron K2 V2 Hot-swap">Avaliar</button>
+        </article>
+        <p class="empty-filter" id="pending-empty" hidden>Você já avaliou todos os produtos comprados.</p>
+        </div>
+
+        <h3 class="subtitle" id="reviews-title">Minhas avaliações</h3>
+        <article class="card review">
+          <div class="review__head">
+            <div>
+              <strong>Keychron Q1 Pro Carbon</strong>
+              <p class="stars">★★★★★ <span class="muted small">28 de Out, 2026</span></p>
+            </div>
+            <button class="btn btn--outline btn--sm edit-review">Editar</button>
+          </div>
+          <p class="review__text">O peso desse teclado me surpreendeu, ele é super sólido e não escorrega nada na mesa.</p>
+          <form class="review__form" hidden>
+            <label class="sr-only" for="r1">Sua avaliação</label>
+            <textarea id="r1" rows="3">O peso desse teclado me surpreendeu, ele é super sólido e não escorrega nada na mesa.</textarea>
+            <div class="review__actions">
+              <select aria-label="Nota"><option>5 estrelas</option><option>4 estrelas</option><option>3 estrelas</option></select>
+              <button type="submit" class="btn btn--primary btn--sm">Salvar alterações</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="card review">
+          <div class="review__head">
+            <div>
+              <strong>Akko 5075B Plus Blue-Red</strong>
+              <p class="stars">★★★★☆ <span class="muted small">18 de Set, 2026</span></p>
+            </div>
+            <button class="btn btn--outline btn--sm edit-review">Editar</button>
+          </div>
+          <p class="review__text">Ótimo custo-benefício, o som com os switches é muito agradável.</p>
+          <form class="review__form" hidden>
+            <textarea rows="3" aria-label="Editar avaliação">Ótimo custo-benefício, o som com os switches é muito agradável.</textarea>
+            <div class="review__actions">
+              <select aria-label="Nota"><option>4 estrelas</option><option>5 estrelas</option><option>3 estrelas</option></select>
+              <button type="submit" class="btn btn--primary btn--sm">Salvar alterações</button>
+            </div>
+          </form>
+        </article>
+      </div>
+
+      <!-- ================= DADOS DA CONTA ================= -->
+      <div class="panel" data-panel="dados" hidden>
+        <header class="panel__header">
+          <span class="eyebrow">Cadastro</span>
+          <h1>Dados da Conta</h1>
+          <p>Mantenha seus dados cadastrais atualizados.</p>
+        </header>
+
+        <h3 class="subtitle">Dados pessoais</h3>
+        <form class="card form-grid" id="form-dados">
+          <label>Nome completo <input type="text" value="Carlos Eduardo Silva" required></label>
+          <label>E-mail <input type="email" value="carlinhos.ofc@gmail.com" required></label>
+          <label>CPF <input type="text" value="123.456.789-00" required></label>
+          <label>Telefone <input type="tel" value="(77) 99999-1234"></label>
+          <label>Data de nascimento <input type="date" value="1990-05-14"></label>
+          <div class="form-actions">
+            <button type="reset" class="btn btn--outline btn--sm">Descartar</button>
+            <button type="submit" class="btn btn--primary btn--sm">Salvar dados</button>
+          </div>
+        </form>
+
+        <h3 class="subtitle">Dados bancários</h3>
+        <div class="card row" data-pay="card">
+          <div>
+            <strong>Cartão de crédito Mastercard</strong>
+            <p class="muted small">Final 4421 · Validade 08/28</p>
+          </div>
+          <span class="status status--sent">Padrão</span>
+          <button class="btn btn--outline btn--sm" data-action="pay-remove">Remover</button>
+        </div>
+        <div class="card row" data-pay="pix">
+          <div>
+            <strong>Pix</strong>
+            <p class="muted small">Chave cadastrada: carlinhos.ofc@gmail.com</p>
+          </div>
+          <button class="btn btn--outline btn--sm" data-action="pay-edit">Editar</button>
+        </div>
+        <button class="btn btn--outline add-wide" data-action="pay-add">+ Adicionar forma de pagamento</button>
+      </div>
+
+      <!-- ================= ENDEREÇOS ================= -->
+      <div class="panel" data-panel="enderecos" hidden>
+        <header class="panel__header">
+          <span class="eyebrow">Entrega</span>
+          <h1>Endereços</h1>
+          <p>Cadastre, edite e defina o endereço padrão para suas compras.</p>
+        </header>
+
+        <div class="address-grid" id="address-grid">
+          <article class="card address" data-nome="Casa" data-rua="Rua das Flores, 120" data-comp="Apto 302" data-bairro="Centro" data-cidade="Guanambi" data-uf="BA" data-cep="46430-000" data-default="true">
+            <div class="address__head">
+              <strong>Casa</strong>
+              <span class="status status--sent">Padrão</span>
+            </div>
+            <p class="muted">Rua das Flores, 120 · Apto 302<br>Centro · Guanambi – BA<br>CEP 46430-000</p>
+            <div class="address__actions">
+              <button class="btn btn--outline btn--sm">Editar</button>
+              <button class="btn btn--outline btn--sm">Remover</button>
+            </div>
+          </article>
+
+          <article class="card address" data-nome="Trabalho" data-rua="Av. Central, 450" data-comp="Sala 12" data-bairro="Centro" data-cidade="Guanambi" data-uf="BA" data-cep="46430-010" data-default="false">
+            <div class="address__head"><strong>Trabalho</strong></div>
+            <p class="muted">Av. Central, 450 · Sala 12<br>Centro · Guanambi – BA<br>CEP 46430-010</p>
+            <div class="address__actions">
+              <button class="btn btn--primary btn--sm">Definir como padrão</button>
+              <button class="btn btn--outline btn--sm">Editar</button>
+              <button class="btn btn--outline btn--sm">Remover</button>
+            </div>
+          </article>
+        </div>
+        <button class="btn btn--primary add-wide" data-action="addr-add">+ Cadastrar novo endereço</button>
+      </div>
+
+      <!-- ================= PREFERÊNCIAS ================= -->
+      <div class="panel" data-panel="preferencias" hidden>
+        <header class="panel__header">
+          <span class="eyebrow">Comunicação</span>
+          <h1>Preferências</h1>
+          <p>Controle quais comunicações e notificações você recebe da KeyVault.</p>
+        </header>
+
+        <h3 class="subtitle">Preferências de comunicação</h3>
+        <div class="card toggles">
+          <label class="toggle"><span>E-mail marketing<small>Novidades e ofertas exclusivas</small></span><input type="checkbox" checked><i></i></label>
+          <label class="toggle"><span>WhatsApp<small>Atualizações de pedidos e promoções</small></span><input type="checkbox"><i></i></label>
+          <label class="toggle"><span>SMS<small>Avisos de entrega</small></span><input type="checkbox" checked><i></i></label>
+        </div>
+
+        <h3 class="subtitle">Notificações</h3>
+        <div class="card toggles">
+          <label class="toggle"><span>Promoções<small>Cupons e descontos relâmpago</small></span><input type="checkbox" checked><i></i></label>
+          <label class="toggle"><span>Novidades<small>Lançamentos no catálogo</small></span><input type="checkbox" checked><i></i></label>
+          <label class="toggle"><span>Produtos favoritos<small>Mudanças de preço ou estoque</small></span><input type="checkbox" checked><i></i></label>
+          <label class="toggle"><span>Status dos pedidos<small>Pagamento, envio e entrega</small></span><input type="checkbox" checked><i></i></label>
+        </div>
+      </div>
+
     </section>
   </main>
 
@@ -232,9 +548,7 @@
         <h4>Institucional</h4>
         <ul>
           <li><a>Sobre Nós</a></li>
-          <li><a>Blog</a></li>
-          
-          
+          <li><a>Blog</a></li> 
         </ul>
       </div>
     </div>
