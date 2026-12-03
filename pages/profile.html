@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minha Conta | KeyVault</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/profile.css">
+</head>
+<body>
+
+  <!-- Sprite de Ícones do Menu Lateral -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+  </svg>
+
+  <!--- Cabeçalho --->
+  <header class="header">
+    <div class="header__inner container">
+      <a href="index.html" class="logo" aria-label="KeyVault - página inicial">
+        <span class="logo__icon">⌨</span>
+        <span class="logo__text">KEY<strong>VAULT</strong></span>
+      </a>
+
+      <nav class="nav" aria-label="Navegação principal">
+        <ul class="nav__list">
+          <li class="nav__item nav__item--dropdown">
+            <a href="catalog.html" class="nav__link">Teclados
+              <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </a>
+          </li>
+          <li class="nav__item"><a href="switches.html" class="nav__link">Switches</a></li>
+          <li class="nav__item"><a href="keycaps.html" class="nav__link">Keycaps</a></li>
+          <li class="nav__item"><a href="mouses.html" class="nav__link">Mouses</a></li>
+          <li class="nav__item"><a href="acessorios.html" class="nav__link">Acessórios</a></li>
+          <li class="nav__item">
+            <a href="catalog.html" class="nav__link nav__link--custom">Monte o Seu</a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <form class="search" action="catalog.html" method="get" role="search">
+          <input type="search" name="q" placeholder="Buscar produtos..." aria-label="Buscar produtos por nome ou palavra-chave" required>
+          <button type="submit" class="icon-btn" aria-label="Pesquisar">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </button>
+        </form>
+
+        <a href="mylist.html" class="icon-btn cart" aria-label="Carrinho de compras">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>
+          <span class="cart__badge">67</span>
+        </a>
+
+        <a href="profile.html" class="icon-btn is-active" aria-label="Minha conta" aria-current="page">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="account container">
+
+    <!-- Menu lateral do painel pessoal -->
+    <aside class="account__sidebar" aria-label="Menu da conta">
+      <div class="profile">
+        <span class="avatar avatar--lg" aria-hidden="true">C</span>
+        <h2>Carlos</h2>
+        <p>carlinhos.ofc@gmail.com</p>
+      </div>
+
+      <nav>
+        <ul class="account__menu">
+          <li><a href="#resumo" class="is-current" data-view="resumo"><svg class="ico" width="20" height="20"><use href="#i-grid"/></svg>Resumo</a></li>
+          <li><a href="#pedidos" data-view="pedidos"><svg class="ico" width="20" height="20"><use href="#i-box"/></svg>Meus Pedidos</a></li>
+          <li><a href="#favoritos" data-view="favoritos"><svg class="ico" width="20" height="20"><use href="#i-heart"/></svg>Meus Favoritos</a></li>
+          <li><a href="#custom" data-view="custom"><svg class="ico" width="20" height="20"><use href="#i-wrench"/></svg>Teclados Custom</a></li>
+          <li><a href="#avaliacoes" data-view="avaliacoes"><svg class="ico" width="20" height="20"><use href="#i-star"/></svg>Avaliações</a></li>
+          <li><a href="#dados" data-view="dados"><svg class="ico" width="20" height="20"><use href="#i-user"/></svg>Dados da Conta</a></li>
+          <li><a href="#enderecos" data-view="enderecos"><svg class="ico" width="20" height="20"><use href="#i-pin"/></svg>Endereços</a></li>
+          <li><a href="#preferencias" data-view="preferencias"><svg class="ico" width="20" height="20"><use href="#i-sliders"/></svg>Preferências</a></li>
+          <li><a href="#seguranca" data-view="seguranca"><svg class="ico" width="20" height="20"><use href="#i-lock"/></svg>Segurança</a></li>
+        </ul>
+      </nav>
+
+      <!-- RF84: logout -->
+      <button class="logout" id="logout" type="button"><svg class="ico" width="20" height="20"><use href="#i-logout"/></svg>Sair</button>
+    </aside>
+
+    <section class="account__content">
+
+      <!-- ================= RESUMO ================= -->
+      <div class="panel" data-panel="resumo">
+        <header class="panel__header">
+          <span class="eyebrow">Minha conta</span>
+          <h1>Olá, Carlos!</h1>
+          <p>Bem-vindo de volta à sua central KeyVault. Aqui está um resumo da sua conta e atividade recente.</p>
+        </header>
+
+        <div class="stats">
+          <a href="#pedidos" class="card stat" data-view="pedidos">
+            <span class="stat__label">Pedidos realizados</span>
+            <strong data-stat="pedidos">0</strong>
+            <small>4 nos últimos 90 dias</small>
+          </a>
+          <a href="#favoritos" class="card stat" data-view="favoritos">
+            <span class="stat__label">Favoritos salvos</span>
+            <strong data-stat="favoritos">0</strong>
+            <small>Teclados, switches e keycaps</small>
+          </a>
+          <a href="#custom" class="card stat" data-view="custom">
+            <span class="stat__label">Teclados custom</span>
+            <strong data-stat="custom">0</strong>
+            <small>Projetos salvos no configurador</small>
+          </a>
+          <a href="#avaliacoes" class="card stat" data-view="avaliacoes">
+            <span class="stat__label">Avaliações feitas</span>
+            <strong data-stat="avaliacoes">0</strong>
+            <small>Ajudando a comunidade</small>
+          </a>
+        </div>
+
+        <h3 class="subtitle">Último pedido</h3>
+
+        <h3 class="subtitle">Pedidos em processamento</h3>
+
+        <h3 class="subtitle">Visualizados recentemente</h3>
+
+        <h3 class="subtitle">Atalhos rápidos</h3>
+        <div class="shortcuts">
+          <a href="#pedidos" data-view="pedidos" class="shortcut"><svg class="ico" width="20" height="20"><use href="#i-box"/></svg>Acompanhar pedido</a>
+          <a href="#favoritos" data-view="favoritos" class="shortcut"><svg class="ico" width="20" height="20"><use href="#i-heart"/></svg>Lista de desejos</a>
+        </div>
+      </div>
+
+      <!-- ================= PEDIDOS  ================= -->
+      <div class="panel" data-panel="pedidos" hidden>
+        <header class="panel__header">
+          <span class="eyebrow">Acompanhamento</span>
+          <h1>Meus Pedidos</h1>
+          <p>Acompanhe o status e veja os detalhes de todas as suas compras.</p>
+        </header>
+
+        <div class="tabs" id="order-filter">
+          <button class="tab is-active" data-filter="todos">Todos</button>
+          <button class="tab" data-filter="pendente">Pagamento pendente</button>
+          <button class="tab" data-filter="aprovado">Pagamento aprovado</button>
+          <button class="tab" data-filter="preparacao">Em preparação</button>
+          <button class="tab" data-filter="enviado">Enviado</button>
+          <button class="tab" data-filter="entregue">Entregue</button>
+        </div>
+
+        <div id="orders-list">
+          <article class="card order" data-status="enviado">
+            <div class="order__head">
+            </div>
+          </article>
+
+          <article class="card order" data-status="preparacao">
+          </article>
+
+          <article class="card order" data-status="pendente">
+            <div class="order__head">
+            </div>
+          </article>
+
+          <article class="card order" data-status="entregue">
+            <div class="order__head">
+            </div>
+          </article>
+
+          <article class="card order" data-status="aprovado">
+            <div class="order__head">
+            </div>
+            
+            <div class="order__details" hidden>
+              <ol class="timeline">
+                <li class="done">Pagamento aprovado · Hoje</li>
+                <li>Em preparação</li>
+                <li>Enviado</li>
+                <li>Entregue</li>
+              </ol>
+            </div>
+          </article>
+        </div>
+        <p class="empty-filter" id="empty-orders" hidden>Nenhum pedido neste status.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="index.html" class="logo">
+          <span class="logo__icon">⌨</span>
+          <span class="logo__text">KEY<strong>VAULT</strong></span>
+        </a>
+        <p>A melhor curadoria de hardware de digitação premium e periféricos mecânicos do Brasil.</p>
+      </div>
+
+      <div>
+        <h4>Suporte</h4>
+        <ul>
+          <li><a>FAQ</a></li>
+          <li><a>Contato</a></li>
+          <li><a>Rastreio</a></li>
+          <li><a>Trocas e Devoluções</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Redes sociais</h4>
+        <ul>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">YouTube</a></li>
+          <li><a href="#">Discord</a></li>
+          <li><a href="#">Twitter/X</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Institucional</h4>
+        <ul>
+          <li><a>Sobre Nós</a></li>
+          <li><a>Blog</a></li>
+          
+          
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bar">
+      <div class="container footer__bottom">
+        <span>© 2026 KeyVault. Todos os direitos reservados.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="text/javascript" src="../assets/js/profile.js"></script>
+</body>
+</html>

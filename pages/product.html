@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Keychron Q1 Pro | KEYVAULT</title>
+    <link rel="stylesheet" href="assets/css/product.css">
+</head
+<body>
+    <header>
+        <a class="logo" href="index.html">▣ KEY<span>VAULT</span></a>
+        <nav>
+            <a href="index.html#categorias">Teclados ⌄</a>
+            <a href="index.html#acessorios">Switches</a>
+            <a href="index.html#acessorios">Keycaps</a>
+            <a href="index.html#acessorios">Mouses</a>
+            <a href="index.html#acessorios">Acessórios</a>
+            <a class="accent" href="index.html#perfis">Monte o Seu</a>
+        </nav>
+        <button id="cartToggle">🛒 <span id="count">0</span></button>
+    </header>
+    <div class="promo">FRETE GRÁTIS em compras acima de R$299 | Use o cupom MECH10 e ganhe 10% OFF</div>
+    <main>
+        <p class="breadcrumb"><a href="index.html">Início</a> › Teclados › Teclados Mecânicos › <span>Keychron Q1 Pro</span></p>
+        <section class="product">
+            <div class="gallery">
+                <img id="mainImage" src="imagens/teclado-principal.webp" alt="Teclado Keychron Q1 Pro">
+                <div class="thumbs">
+                    <button class="selected" data-image="teclado-principal"><img src="imagens/teclado-1.webp" alt="Vista principal"></button>
+                    <button data-image="teclado-2"><img src="imagens/teclado-2.webp" alt="Vista lateral"></button>
+                    <button data-image="teclado-3"><img src="imagens/teclado-3.webp" alt="Iluminação RGB"></button>
+                    <button data-image="switches"><img src="imagens/switches.webp" alt="Switches"></button>
+                    <button data-image="embalagem"><img src="imagens/embalagem.webp" alt="Embalagem"></button>
+                </div>
+            </div>
+            <div class="details">
+                <small class="brand">KEYCHRON</small>
+                <h1>Keychron Q1 Pro Wireless Custom</h1>
+                <p><span class="stars">★★★★★</span> 4.8 <a href="#avaliacoes">247 avaliações</a></p>
+                <div class="tags"><span>Layout 75%</span><span>Sem Fio + USB-C</span><span>Hot-Swappable</span><span>Alumínio CNC</span></div>
+                <div class="price">
+                    <strong>R$ 341,58</strong> <del>R$ 420,90</del>
+                    <p>ou até <b>6x de R$ 56,93</b> sem juros no cartão ou <span class="green">R$ 310,53 (10% OFF)</span> no PIX.</p>
+                </div>
+                <p>COR DA CARCAÇA: <b id="colorName">CARBON GREY</b></p>
+                <div class="colors">
+                    <button class="selected" data-color="CARBON GREY" style="background:#44494d" aria-label="Carbon Grey"></button>
+                    <button data-color="BLACK" style="background:#101012" aria-label="Black"></button>
+                    <button data-color="BLUE" style="background:#203b4a" aria-label="Blue"></button>
+                </div>
+                <p>SWITCHES: <b id="switchName">JUPITER RED</b></p>
+                <div class="switches">
+                    <button class="selected">Jupiter Red</button>
+                    <button>Jupiter Brown</button>
+                    <button>Jupiter Banana</button>
+                </div>
+                <div class="buyrow">
+                    <div class="quantity"><button id="minus" aria-label="Diminuir">−</button><output id="quantity">1</output><button id="plus" aria-label="Aumentar">+</button></div>
+                    <button class="primary" id="add">🛒 ADICIONAR AO CARRINHO</button>
+                </div>
+                <button id="buy" class="wide">COMPRAR AGORA</button>
+                <form id="shipping">
+                    <label for="cep">Simule o Frete e Prazo de Entrega</label>
+                    <div class="shiprow"><input id="cep" placeholder="01311-000" required pattern="[0-9]{5}-?[0-9]{3}"><button>Calcular</button></div>
+                    <p id="shippingResult" role="status" class="green"></p>
+                </form>
+            </div>
+        </section>
+        <section>
+            <small>DETALHES TÉCNICOS</small>
+            <h2>Especificações Técnicas</h2>
+            <table>
+                <tbody>
+                    <tr><th>Layout</th><td>75% Layout (82 teclas)</td></tr>
+                    <tr><th>Switches</th><td>Gateron Jupiter Red (Linear)</td></tr>
+                    <tr><th>Conectividade</th><td>Bluetooth 5.1 (até 3 dispositivos) + Cabo USB-C</td></tr>
+                    <tr><th>Bateria</th><td>4000mAh recarregável Li-Polymer</td></tr>
+                    <tr><th>Material do Case</th><td>Alumínio CNC usinado de alta precisão</td></tr>
+                    <tr><th>Hot-swap</th><td>Sim, compatível com switches de 3 e 5 pinos</td></tr>
+                    <tr><th>Retroiluminação</th><td>RGB South-facing com 22 efeitos</td></tr>
+                    <tr><th>Peso do Produto</th><td>Aproximadamente 1,7 kg</td></tr>
+                    <tr><th>Dimensões</th><td>327,5 × 145 × 33 mm</td></tr>
+                    <tr><th>Software</th><td>Suporte a QMK e VIA</td></tr>
+                    <tr><th>Keycaps</th><td>Double-shot PBT com perfil OSA</td></tr>
+                    <tr><th>N-Key Rollover</th><td>Sim, com fio e sem fio</td></tr>
+                </tbody>
+            </table>
+        </section>
+        <section id="avaliacoes">
+            <small>DEPOIMENTOS</small>
+            <h2>Avaliações dos Clientes</h2>
+            <div class="rating">
+                <div class="score"><strong>4.8</strong><p class="stars">★★★★★</p><p>87 avaliações</p></div>
+                <div class="bars">
+                    <div>5 estrelas <progress max="100" value="85"></progress> 85%</div>
+                    <div>4 estrelas <progress max="100" value="10"></progress> 10%</div>
+                    <div>3 estrelas <progress max="100" value="4"></progress> 4%</div>
+                    <div>2 estrelas <progress max="100" value="1"></progress> 1%</div>
+                    <div>1 estrela <progress max="100" value="0"></progress> 0%</div>
+                </div>
+            </div>
+            <div class="reviews">
+                <article><h3>Felipe Mendes</h3><p class="stars">★★★★★</p><b>Construção absurda e acústica impecável</b><p>Teclado sólido, com excelente acabamento e som agradável.</p></article>
+                <article><h3>Juliana Costa</h3><p class="stars">★★★★★</p><b>Transição perfeita para o sem fio</b><p>Conexão Bluetooth e troca rápida entre computadores.</p></article>
+                <article><h3>Rafael Sales</h3><p class="stars">★★★★★</p><b>O melhor teclado que já comprei</b><p>Ótima experiência de digitação e personalização pelo VIA.</p></article>
+            </div>
+        </section>
+        <section>
+            <small>RECOMENDADO</small>
+            <h2>Produtos Relacionados</h2>
+            <div class="related">
+                <article><img src="imagens/relacionado-1.webp" alt="Keychron Q2"><div><small>KEYCHRON</small><h3>Keychron Q2 Pro Wireless</h3><p class="stars">★ 4.7</p><b>R$ 1.199,90</b></div></article>
+                <article><img src="imagens/relacionado-2.webp" alt="Akko"><div><small>AKKO</small><h3>Akko MOD007B HE PC</h3><p class="stars">★ 4.8</p><b>R$ 1.049,90</b></div></article>
+                <article><img src="imagens/relacionado-3.webp" alt="Ducky"><div><small>DUCKY</small><h3>Ducky One 3 TKL Daybreak</h3><p class="stars">★ 4.6</p><b>R$ 849,90</b></div></article>
+                <article><img src="imagens/relacionado-4.webp" alt="Royal Kludge"><div><small>ROYAL KLUDGE</small><h3>Royal Kludge RK84 RGB</h3><p class="stars">★ 4.5</p><b>R$ 499,90</b></div></article>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div><a class="logo" href="index.html">▣ KEY<span>VAULT</span></a><p>Teclados e periféricos mecânicos.</p></div>
+        <div><h3>CATEGORIAS</h3><p>Mecânicos</p><p>Sem Fio</p><p>Custom Builds</p></div>
+        <div><h3>SUPORTE</h3><p>FAQ</p><p>Contato</p><p>Rastreio</p></div>
+        <div><h3>INSTITUCIONAL</h3><p>Sobre Nós</p><p>Blog</p><p>Parcerias</p></div>
+        <div><h3>REDES SOCIAIS</h3><p>Instagram</p><p>Discord</p><p>YouTube</p></div>
+        <p class="copyright">© 2026 KEYVAULT. Todos os direitos reservados.</p>
+    </footer>
+    <dialog id="cart"><h2>Seu carrinho</h2><ul id="items"></ul><p id="total"></p><button id="close">Fechar</button></dialog>
+    <script src="assets/js/product.js" defer></script>
+</body>
+</html>
