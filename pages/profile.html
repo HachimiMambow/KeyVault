@@ -6,7 +6,6 @@
   <title>Minha Conta | KeyVault</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/profile.css">
-
 </head>
 <body>
 
@@ -142,6 +141,59 @@
           <a href="#favoritos" data-view="favoritos" class="shortcut"><svg class="ico" width="20" height="20"><use href="#i-heart"/></svg>Lista de desejos</a>
         </div>
       </div>
+
+      <!-- ================= PEDIDOS  ================= -->
+      <div class="panel" data-panel="pedidos" hidden>
+        <header class="panel__header">
+          <span class="eyebrow">Acompanhamento</span>
+          <h1>Meus Pedidos</h1>
+          <p>Acompanhe o status e veja os detalhes de todas as suas compras.</p>
+        </header>
+
+        <div class="tabs" id="order-filter">
+          <button class="tab is-active" data-filter="todos">Todos</button>
+          <button class="tab" data-filter="pendente">Pagamento pendente</button>
+          <button class="tab" data-filter="aprovado">Pagamento aprovado</button>
+          <button class="tab" data-filter="preparacao">Em preparação</button>
+          <button class="tab" data-filter="enviado">Enviado</button>
+          <button class="tab" data-filter="entregue">Entregue</button>
+        </div>
+
+        <div id="orders-list">
+          <article class="card order" data-status="enviado">
+            <div class="order__head">
+            </div>
+          </article>
+
+          <article class="card order" data-status="preparacao">
+          </article>
+
+          <article class="card order" data-status="pendente">
+            <div class="order__head">
+            </div>
+          </article>
+
+          <article class="card order" data-status="entregue">
+            <div class="order__head">
+            </div>
+          </article>
+
+          <article class="card order" data-status="aprovado">
+            <div class="order__head">
+            </div>
+            
+            <div class="order__details" hidden>
+              <ol class="timeline">
+                <li class="done">Pagamento aprovado · Hoje</li>
+                <li>Em preparação</li>
+                <li>Enviado</li>
+                <li>Entregue</li>
+              </ol>
+            </div>
+          </article>
+        </div>
+        <p class="empty-filter" id="empty-orders" hidden>Nenhum pedido neste status.</p>
+      </div>
     </section>
   </main>
 
@@ -193,5 +245,7 @@
       </div>
     </div>
   </footer>
+
+  <script type="text/javascript" src="../assets/js/profile.js"></script>
 </body>
 </html>
