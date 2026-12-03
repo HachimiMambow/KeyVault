@@ -6,37 +6,65 @@
   <meta name="description" content="KEYVAULT — sua lista de desejos acessível de teclados mecânicos, mouses e periféricos.">
   <title>KEYVAULT | Minha lista de desejos</title>
   <link rel="stylesheet" href="../assets/css/mylist.css">
-  <script src="../assets/js/script.js" defer></script>
+  <link rel="stylesheet" href="../assets/css/homepage.css">
+  
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
 
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="#" aria-label="KEYVAULT, página inicial">KEY<span>VAULT</span></a>
+ <header class="header">
+            <!-- logo keyvault -->
+            <nav class="nav" aria-label="Principal">
+                <a href="index.html" class="logo" aria-label="KeyVault - Página Inicial">
+                    <span class="logo-mark" aria-hidden="true">
+                        <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="5" width="20" height="14" rx="2.5"/>
+                            <path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M7 15h10"/>
+                        </svg>
+                    </span>
+                    <span>KEY<b>Vault</b></span>
+                </a>
+                <!-- Catalago do site keyvaul -->
+                <ul class="menu" id="menu">
+                    <li>
+                        <button class="trigger" aria-expanded="false" aria-controls="dd-teclados" id="btn-teclados">
+                            Teclados
+                            <svg viewbox="0 0 10 10" fill="none" stroke="currentcolor" stroke-widht="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg>
+                        </button>
+                        <ul class="dropdown" id="dd-teclados">
+                            <li><a href="pages/catalog.html">Teclados 60%</a></li>
+                            <li><a href="pages/catalog.html">Teclados 65%</a></li>
+                            <li><a href="pages/catalog.html">Teclados 75%</a></li>
+                            <li><a href="pages/catalog.html">Teclados Tkl</a></li>
+                            <li><a href="pages/catalog.html">Teclados Full Size</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="pages/catalog.html">Switches</a></li>
+                    <li><a href="pages/catalog.html">KeyCaps</a></li>
+                    <li><a href="pages/catalog.html">Mouses</a></li>
+                    <li><a href="pages/catalog.html">Acessorios</a></li>
+                    <li><a href="pages/catalog.html" class="cta">Monte o Seu</a></li>
+                </ul>
 
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
-        <span class="sr-only">Abrir ou fechar menu</span>
-        <span aria-hidden="true">☰</span>
-      </button>
+                <div class="actions">
+                    <button class="icon-btn" aria-label="Buscar">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                    </button>
+                        <a href="pages/mylist.html" class="icon-btn" aria-label="Carrinho, 2 itens">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l2.4 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20.5" r="1.2"/><circle cx="18" cy="20.5" r="1.2"/></svg>
+                            <span class="badge" id="cart-count">67</span>
+                        </a>
+                        <a href="pages/profile.html" class="icon-btn" aria-label="Minha conta">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+                        </a>
+                        <button class="icon-btn burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                        </button>
+                </div>
+            </nav>
 
-      <nav id="menu-principal" class="main-nav" aria-label="Navegação principal">
-        <a href="#lista">Minha lista</a>
-        <a href="#categorias">Categorias</a>
-        <a href="#acessibilidade">Acessibilidade</a>
-        <a href="#sobre">Sobre</a>
-      </nav>
 
-      <div class="header-actions">
-        <button id="open-add-modal" class="btn-outline" type="button">
-          <span aria-hidden="true">+</span> Novo item
-        </button>
-        <button id="open-cart" class="cart-link" type="button" aria-label="Abrir carrinho, 0 itens" aria-haspopup="dialog" aria-controls="cart-drawer">
-          <span aria-hidden="true">🛒</span> Carrinho <span id="cart-count" class="badge" aria-hidden="true">0</span>
-        </button>
-      </div>
-    </div>
-  </header>
+        </header>
 
   <div class="promo" role="note">
     SEU SETUP, SUAS ESCOLHAS — ORGANIZE SUA LISTA DE DESEJOS COM TOTAL ACESSIBILIDADE
@@ -197,10 +225,79 @@
     </div>
   </dialog>
 
-  <footer id="sobre">
-    <p class="brand">KEY<span>VAULT</span></p>
-    <p>Seu espaço acessível para organizar os próximos upgrades do setup.</p>
-    <small>Projeto demonstrativo em HTML, CSS e JavaScript puro com persistência local e recursos de acessibilidade para leitores de tela.</small>
-  </footer>
+<footer class="footer">
+            <div class="footer-inner">
+
+                <div class="footer-top">
+                    <div class="footer-brand">
+                        <a href="#" class="footer-logo" aria-label="KeyVault – página inicial">
+                            <span class="footer-logo-mark" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="5" width="20" height="14" rx="2.5"/>
+                                    <path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M7 15h10"/>
+                                </svg>
+                            </span>
+                            <span>KEY<b>VAULT</b></span>
+                        </a>
+                        <p>A melhor curadoria de hardware de digitação premium e periféricos mecânicos do Brasil.</p>
+                    </div>
+
+                    <div class="footer-col">
+                        <h3>Categorias</h3>
+                        <ul>
+                            <li><a href="pages/catalog.html">Mecânicos</a></li>
+                            <li><a href="pages/catalog.html">Sem Fio</a></li>
+                            <li><a href="pages/catalog.html">Membrana</a></li>
+                            <li><a href="pages/catalog.html">Custom builds</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col">
+                        <h3>Suporte</h3>
+                        <ul>
+                            <li><a href="#">FAQ</a></li>
+                            <li><a href="#">Contato</a></li>
+                            <li><a href="#">Rastreio</a></li>
+                            <li><a href="#">Trocas e Devoluções</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col">
+                        <h3>Institucional</h3>
+                        <ul>
+                            <li><a href="#">Sobre Nós</a></li>
+                            <li><a href="#">Blog</a></li>
+                            <li><a href="#">Programa de Afiliados</a></li>
+                            <li><a href="#">Trabalhe Conosco</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col">
+                        <h3>Redes Sociais</h3>
+                        <ul>
+                            <li><a href="#" >Instagram</a></li>
+                            <li><a href="#" >YouTube</a></li>
+                            <li><a href="#" >Discord</a></li>
+                            <li><a href="#" >Twitter/X</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="footer-bottom">
+                    <p class="copyright">© <span id="year">2026</span> KEYVAULT. Todos os direitos reservados. CNPJ 12.345.678/0001-90</p>
+
+                    <ul class="payments" aria-labelledby="Formas de pagamento">
+                        <li class="pay-badge">PIX</li>
+                        <li class="pay-badge">MASTERCARD</li>
+                        <li class="pay-badge">VISA</li>
+                        <li class="pay-badge">AMEX</li>
+                        <li class="pay-badge secure">SITE SEGURO</li>
+                    </ul>
+                </div>
+
+            </div>
+        </footer>
+  <script src="../assets/js/script.js" defer></script>
+  <script src="assets/js/homepage.css"></script>
 </body>
 </html>
